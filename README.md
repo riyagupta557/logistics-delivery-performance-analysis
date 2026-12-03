@@ -69,7 +69,7 @@ The dataset contains nine related tables covering orders, customers, sellers, pr
 ## 🔄 Project Workflow
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[Data Preparation] --> B[Data Cleaning]
     B --> C[SQL Analysis]
     C --> D[Data Modelling]
