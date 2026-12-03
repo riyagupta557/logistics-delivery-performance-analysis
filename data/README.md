@@ -13,10 +13,9 @@
 | product_category_translation | 71 | 2 |
 | sellers | 3,095 | 4 |
 | customers | 99,441 | 5 |
-| order_payments | 103,886 | 5 |
 | order_reviews | 99,224 | 7 |
 
-**Not used:** the Olist geolocation table was used only as a lookup reference while correcting city names. It is not part of the analysis model.
+**Not used:** The Olist geolocation table was used only as a lookup reference while correcting city names. And Order Payments Table also excluded because payment-related information was outside the scope of this project, which focuses on delivery timelines, shipping performance, seller locations, product categories, and customer satisfaction.
 
 
 ## 2. Table-by-table summary
@@ -122,22 +121,7 @@
 
 
 
-### 2.7 Order payments
-
-**Inspection findings:** 103,886 rows, 5 columns, no missing values. `order_id` repeats by design (one row per payment), and `order_id + payment_sequential` is unique. 9 rows had `payment_value = 0`, and one order had 29 voucher payment records.
-
-**Cleaning actions**
-
-| Issue | Action | Reason |
-|---|---|---|
-| 3 rows with `payment_type = not_defined` (value 0) | **Removed** | A placeholder, not a real payment method. No revenue was lost, and payment-type counts stay accurate. |
-| 2 credit card rows with `payment_installments = 0` | Set to **null** | Zero installments is impossible and the real number cannot be known. Payment amounts were kept, so revenue is unaffected. |
-| 6 voucher rows with `payment_value = 0` | **Kept** | Valid zero-value voucher payments. |
-| One order with 29 voucher payments | **Kept** | Consistent with how split voucher payments are recorded; not an error. |
-| 80 orders where `payment_sequential` does not start at 1 | **Kept**, documented | The missing payment rows cannot be recovered, and the impact is tiny. |
-
-
-### 2.8 Order reviews
+### 2.7 Order reviews
 
 **Inspection findings**
 
@@ -166,7 +150,6 @@
 | product_category_translation | 73 | 2 |
 | sellers | 3,095 | 4 |
 | customers | 99,441 | 5 |
-| order_payments | 103,883 | 5 |
 | order_reviews | 98,673 | 2 |
 
 
